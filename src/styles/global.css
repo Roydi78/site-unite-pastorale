@@ -193,10 +193,11 @@ nav.main-nav .submenu {
   padding: 0.4rem;
   z-index: 20;
   border-radius: var(--radius-sm);
+  margin-top: 0;
+  padding-top: 0.65rem;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  transition: opacity 0.15s ease, visibility 0.15s;
   pointer-events: none;
 }
 
@@ -204,7 +205,6 @@ nav.main-nav li:hover > .submenu,
 nav.main-nav li:focus-within > .submenu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(4px);
   pointer-events: auto;
 }
 
