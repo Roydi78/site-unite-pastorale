@@ -1,0 +1,26 @@
+---
+import { nav } from '../data/nav';
+
+const currentPath = Astro.url.pathname;
+---
+<input type="checkbox" id="nav-toggle" class="nav-toggle" />
+<label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">&#9776;</label>
+<nav class="main-nav" aria-label="Navigation principale">
+  <ul>
+    {nav.map((item) => {
+      const isActive = currentPath === item.href || (item.children ?? []).some(c => currentPath === c.href);
+      return (
+        <li class={isActive ? 'active' : ''}>
+          <a href={item.href} aria-haspopup={item.children ? 'true' : undefined}>{item.label}</a>
+          {item.children && (
+            <ul class="submenu">
+              {item.children.map((child) => (
+                <li><a href={child.href} class={currentPath === child.href ? 'active' : ''}>{child.label}</a></li>
+              ))}
+            </ul>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</nav>

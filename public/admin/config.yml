@@ -1,0 +1,199 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "public/images"
+public_folder: "/images"
+
+locale: "fr"
+
+site_url: /
+display_url: /
+
+collections:
+  - name: "pages"
+    label: "Pages du site"
+    files:
+      - file: "src/content/accueil.md"
+        label: "Accueil"
+        name: "accueil"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/unite/index.md"
+        label: "L'unité — page d'ensemble"
+        name: "unite-index"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/unite/archidiocese.md"
+        label: "L'unité → Archidiocèse"
+        name: "unite-archidiocese"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/unite/saint-jean-paul-ii.md"
+        label: "L'unité → Saint Jean-Paul II"
+        name: "unite-saint-jean-paul-ii"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/unite/catechese.md"
+        label: "L'unité → Catéchèse"
+        name: "unite-catechese"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/unite/personnel.md"
+        label: "L'unité → Le personnel"
+        name: "unite-personnel"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/unite/benevoles.md"
+        label: "L'unité → Bénévoles responsables"
+        name: "unite-benevoles"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/unite/lampions.md"
+        label: "L'unité → Lampions"
+        name: "unite-lampions"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/paroisses.md"
+        label: "Nos paroisses"
+        name: "paroisses"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/celebrations/horaire-des-messes.md"
+        label: "Célébrations → Horaire des messes"
+        name: "celebrations-horaire"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/celebrations/funerailles.md"
+        label: "Célébrations → Funérailles"
+        name: "celebrations-funerailles"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/celebrations/adoration.md"
+        label: "Célébrations → Adoration du Saint Sacrement"
+        name: "celebrations-adoration"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/celebrations/intentions-de-messe.md"
+        label: "Célébrations → Intentions de messe"
+        name: "celebrations-intentions"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/evenements.md"
+        label: "Évènements"
+        name: "evenements"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/sacrements/bapteme.md"
+        label: "Sacrements → Baptême"
+        name: "sacrements-bapteme"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/sacrements/confirmation.md"
+        label: "Sacrements → Confirmation"
+        name: "sacrements-confirmation"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/sacrements/premiere-communion.md"
+        label: "Sacrements → Première communion"
+        name: "sacrements-premiere-communion"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/sacrements/mariage.md"
+        label: "Sacrements → Mariage"
+        name: "sacrements-mariage"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/sacrements/reconciliation.md"
+        label: "Sacrements → Réconciliation"
+        name: "sacrements-reconciliation"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/sacrements/onction-des-malades.md"
+        label: "Sacrements → Onction des malades"
+        name: "sacrements-onction"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/sacrements/ordre.md"
+        label: "Sacrements → Ordre"
+        name: "sacrements-ordre"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/bulletins.md"
+        label: "Bulletins"
+        name: "bulletins"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/donner/benevolat.md"
+        label: "Donner → Bénévolat"
+        name: "donner-benevolat"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/donner/dons.md"
+        label: "Donner → Dons"
+        name: "donner-dons"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/donner/don-testamentaire.md"
+        label: "Donner → Don testamentaire"
+        name: "donner-don-testamentaire"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
+
+      - file: "src/content/contact.md"
+        label: "Contact"
+        name: "contact"
+        fields:
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Contenu", name: "body", widget: "markdown" }
