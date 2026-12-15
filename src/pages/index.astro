@@ -1,8 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Content, frontmatter } from '../content/accueil.md';
+
+const quickLinks = [
+  {
+    href: '/celebrations/horaire-des-messes/',
+    title: 'Horaire des messes',
+    desc: 'Les heures de célébration dans chacune de nos cinq paroisses.',
+    icon: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z',
+  },
+  {
+    href: '/sacrements/bapteme/',
+    title: 'Sacrements',
+    desc: 'Baptême, confirmation, mariage, réconciliation et plus encore.',
+    icon: 'M12 3v18M7 7h10M5 11h14l-1.5 9h-11L5 11Z',
+  },
+  {
+    href: '/donner/dons/',
+    title: 'Faire un don',
+    desc: "Soutenir la vie et la mission de votre paroisse.",
+    icon: 'M12 21s-7-4.35-9.5-8.5C.9 9 2.3 5.5 6 5.5c2 0 3.3 1.1 6 3.7 2.7-2.6 4-3.7 6-3.7 3.7 0 5.1 3.5 3.5 7C19 16.65 12 21 12 21Z',
+  },
+  {
+    href: '/contact/',
+    title: 'Nous contacter',
+    desc: 'Bureau paroissial, heures d’ouverture et coordonnées.',
+    icon: 'M3 5h18v14H3V5Zm0 0 9 7 9-7',
+  },
+];
+
+const parishes = [
+  'Cathédrale Notre-Dame-de-l’Assomption',
+  'Christ-Roi',
+  'Notre-Dame-de-Grâce',
+  'Notre-Dame-de-la-Paix',
+  'Notre-Dame-d’Acadie',
+];
 ---
-<BaseLayout title={frontmatter.title}>
-  <h1>{frontmatter.title}</h1>
-  <Content />
+<BaseLayout title={frontmatter.title} hero={true}>
+  <section class="hero">
+    <div class="container">
+      <p class="hero__eyebrow">Archidiocèse de Moncton</p>
+      <h1>Unité pastorale Saint Jean-Paul II</h1>
+      <div class="hero__copy">
+        <Content />
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/celebrations/horaire-des-messes/">Voir l'horaire des messes</a>
+        <a class="btn btn-ghost" href="/unite/">Découvrir notre unité</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <h2>Accès rapide</h2>
+      <p>Ce que vous cherchez probablement en premier.</p>
+    </div>
+    <div class="card-grid">
+      {quickLinks.map((item) => (
+        <a class="quick-card" href={item.href}>
+          <span class="quick-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d={item.icon} />
+            </svg>
+          </span>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container" style="padding-top: 0;">
+    <div class="parish-strip">
+      <strong style="font-family: var(--font-heading); color: var(--color-primary-dark);">Nos cinq paroisses</strong>
+      <div class="parish-strip__names">
+        {parishes.map((p, i) => <span>{p}{i < parishes.length - 1 ? ' •' : ''}</span>)}
+      </div>
+      <a class="btn btn-primary" href="/paroisses/" style="box-shadow:none;">En savoir plus</a>
+    </div>
+  </section>
 </BaseLayout>
